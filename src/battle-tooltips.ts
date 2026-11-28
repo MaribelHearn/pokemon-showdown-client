@@ -620,7 +620,13 @@ class BattleTooltips {
 			}
 		}
 
-		text += '<h2>' + move.name + '<br />';
+		// Fundex: Grandmatriarch Golden Cookie should be called Wrath Cookie
+		let moveName = move.name;
+		if (pokemon.getSpeciesForme() === 'Grandmatriarch' && move.name === 'Golden Cookie') {
+			moveName = 'Wrath Cookie';
+		}
+
+		text += '<h2>' + moveName + '<br />';
 
 		text += Dex.getTypeIcon(moveType);
 		text += ` ${Dex.getCategoryIcon(category)}</h2>`;
@@ -1452,6 +1458,10 @@ class BattleTooltips {
 		// Aura Wheel as Morpeko-Hangry changes the type to Dark
 		if (move.id === 'aurawheel' && pokemon.getSpeciesForme() === 'Morpeko-Hangry') {
 			moveType = 'Dark';
+		}
+		// Fundex: Golden Cookie as Grandmatriarch changes the type to Poison and name to Wrath Cookie
+		if (move.id === 'goldencookie' && pokemon.getSpeciesForme() === 'Grandmatriarch') {
+			moveType = 'Poison';
 		}
 		// Fundex: Diamond Blizzard becomes Fire for Achi Cirno
 		// Rainbow UFOs of Terror matches Nue's primary type

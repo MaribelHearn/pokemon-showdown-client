@@ -642,10 +642,16 @@
 					if (name.substr(0, 12) === 'Hidden Power') name = 'Hidden Power';
 					var moveType = this.tooltips.getMoveType(move, typeValueTracker)[0];
 					var tooltipArgs = 'move|' + moveData.move + '|' + pos;
+					var moveName = moveData.move;
+					// Fundex: Grandmatriarch Golden Cookie should be called Wrath Cookie
+					if (moveType === 'Poison' && moveName === 'Golden Cookie') {
+						moveName = 'Wrath Cookie';
+						name = 'Wrath Cookie';
+					}
 					if (moveData.disabled) {
 						movebuttons += '<button disabled="disabled" class="has-tooltip" data-tooltip="' + BattleLog.escapeHTML(tooltipArgs) + '">';
 					} else {
-						movebuttons += '<button class="type-' + (moveType === '???' ? 'Unknown' : moveType) + ' has-tooltip" name="chooseMove" value="' + (i + 1) + '" data-move="' + BattleLog.escapeHTML(moveData.move) + '" data-target="' + BattleLog.escapeHTML(moveData.target) + '" data-tooltip="' + BattleLog.escapeHTML(tooltipArgs) + '">';
+						movebuttons += '<button class="type-' + (moveType === '???' ? 'Unknown' : moveType) + ' has-tooltip" name="chooseMove" value="' + (i + 1) + '" data-move="' + BattleLog.escapeHTML(moveName) + '" data-target="' + BattleLog.escapeHTML(moveData.target) + '" data-tooltip="' + BattleLog.escapeHTML(tooltipArgs) + '">';
 						hasMoves = true;
 					}
 					movebuttons += name + '<br /><small class="type">' + (moveType === '???' ? '???' : (moveType ? Dex.types.get(moveType).name : "Unknown")) + '</small> <small class="pp">' + pp + '</small>&nbsp;</button> ';
