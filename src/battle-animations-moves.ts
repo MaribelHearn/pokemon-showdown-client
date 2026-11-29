@@ -38343,7 +38343,7 @@ BattleMoveAnims['overflowingunnaturalpower'] = {anim: BattleMoveAnims['focusener
 BattleMoveAnims['medicineoflife'] = {anim:BattleMoveAnims['recover'].anim};
 BattleMoveAnims['200yojanain1slash'] = {anim:BattleMoveAnims['extremespeed'].anim};
 //superjump uses default animation
-BattleMoveAnims['blab'] = {anim:BattleMoveAnims['splash'].anim};
+BattleMoveAnims['blab'] = {anim(scene, [attacker, defender]) {/* do nothing */}};
 BattleMoveAnims['ruin'] = {anim:BattleMoveAnims['ruination'].anim};
 BattleMoveAnims['clot'] = {anim:BattleMoveAnims['sludgebomb'].anim};
 //frenzy uses default animation

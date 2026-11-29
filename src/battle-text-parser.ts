@@ -865,6 +865,27 @@ class BattleTextParser {
 			if (id === 'celebrate') {
 				return this.template('activate', 'celebrate').replace('[TRAINER]', this.trainer(pokemon.slice(0, 2)));
 			}
+			// Fundex: blab messages
+			if (id === 'blab') {
+				const blabs = [
+					`  Increased Special by ${Math.floor(Math.random() * 7)} stages!`,
+					"  Can't let you do that Star Fox!",
+					"  Your click has been registered. Thank you for your cooperation.",
+					"  Error 404, move not found.",
+					"  Fundex version 17 is now available for download!",
+					"  derp",
+					"  Grandma kisses 23% stingier for 45 seconds!",
+					"  You just lost The Game. Have a great day.",
+					"  Cookie crumbliness x3 for 5 turns!",
+					"  you tried",
+				];
+				const rng = Math.floor(Math.random() * 101);
+				for (let i = 0; i < 10; i++) {
+					if (rng <= 10 * (i + 1)) {
+						return blabs[i];
+					}
+				}
+			}
 			if (!target && ['hyperspacefury', 'hyperspacehole', 'phantomforce', 'shadowforce', 'feint'].includes(id)) {
 				[pokemon, target] = [kwArgs.of, pokemon];
 				if (!pokemon) pokemon = target;
