@@ -1459,7 +1459,7 @@ class BattleTooltips {
 		if (move.id === 'aurawheel' && pokemon.getSpeciesForme() === 'Morpeko-Hangry') {
 			moveType = 'Dark';
 		}
-		// Fundex: Golden Cookie as Grandmatriarch changes the type to Poison and name to Wrath Cookie
+		// Fundex: Golden Cookie as Grandmatriarch changes the type to Poison (Wrath Cookie)
 		if (move.id === 'goldencookie' && pokemon.getSpeciesForme() === 'Grandmatriarch') {
 			moveType = 'Poison';
 		}

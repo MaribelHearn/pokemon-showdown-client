@@ -1505,7 +1505,7 @@ export class Battle {
 			else if (toID(pokemon.getSpeciesForme()) === 'kingharkinian' && move.id === 'dinnerblaster') {
 				BattleSound.playEffect(`audio/moves/dinnerblaster.mp3`);
 			}
-			else if (move.num >= 2000 && !['objection', 'holdit', 'takethat', 'nope', 'dinnerblaster'].includes(move.id)) {
+			else if (move.id === 'wrathcookie' || move.num >= 2000 && !['objection', 'holdit', 'takethat', 'nope', 'dinnerblaster'].includes(move.id)) {
 				BattleSound.playEffect(`audio/moves/${move.id}.mp3`);
 			}
 		}
@@ -1528,9 +1528,10 @@ export class Battle {
 
 		let usedMove = kwArgs.anim ? Dex.moves.get(kwArgs.anim) : move;
 		let incomprehensible = pokemon.ability === 'Incomprehensible';
+		let wrath = pokemon.getSpeciesForme() === 'Grandmatriarch' && usedMove.id === 'goldencookie';
 
 		if (!kwArgs.spread) {
-			this.scene.runMoveAnim(usedMove.id, [pokemon, target], incomprehensible);
+			this.scene.runMoveAnim(usedMove.id, [pokemon, target], incomprehensible, wrath);
 			return;
 		}
 
@@ -3725,6 +3726,9 @@ export class Battle {
 			}
 			else if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
+			}
+			else if (poke.getSpeciesForme() === 'Grandmatriarch' && move.name === 'Golden Cookie') {
+				args.push('Wrath');
 			}
 			this.log(args, kwArgs);
 			this.scene.afterMove(poke);

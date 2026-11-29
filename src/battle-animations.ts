@@ -556,7 +556,7 @@ export class BattleScene implements BattleSceneStub {
 	// General updating
 	/////////////////////////////////////////////////////////////////////
 
-	runMoveAnim(moveid: ID, participants: Pokemon[], incomprehensible?: Boolean) {
+	runMoveAnim(moveid: ID, participants: Pokemon[], incomprehensible?: Boolean, wrath?: Boolean) {
 		if (!this.animating) return;
 		let animEntry = BattleMoveAnims[moveid];
 		if (this.acceleration >= 3) {
@@ -565,6 +565,8 @@ export class BattleScene implements BattleSceneStub {
 			animEntry = BattleOtherAnims[targetsSelf ? 'fastanimself' : isSpecial ? 'fastanimspecial' : 'fastanimattack'];
 		} else if (incomprehensible && this.battle.mySide.sideid !== participants[0].side.sideid) {
 			animEntry = BattleMoveAnims['darkpulse'];
+		} else if (wrath) {
+			animEntry = BattleMoveAnims['wrathcookie'];
 		} else {
 			if (!animEntry) {
 				animEntry = BattleMoveAnims['tackle'];
@@ -2065,8 +2067,6 @@ export class PokemonSprite extends Sprite {
 		sovietreversal: ['Soviet Reversal', 'bad'],
 		denialofservice: ['Denial of Service', 'bad'],
 		houraielixir: ['Hourai Elixir', 'good'],
-		lucky: ['Lucky', 'good'],
-		frenzy: ['Frenzy', 'good'],
 	};
 	forme = '';
 	cryurl: string | undefined = undefined;
@@ -3342,6 +3342,14 @@ const BattleEffects: {[k: string]: SpriteData} = {
 	question: {
 		url: 'question.png',
 		w: 44, h: 44,
+	},
+	goldencookie: {
+		url: 'goldencookie.png',
+		w: 96, h: 96,
+	},
+	wrathcookie: {
+		url: 'wrathcookie.png',
+		w: 96, h: 96,
 	},
 	// ------
 	wisp: {

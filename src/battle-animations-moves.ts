@@ -38116,6 +38116,78 @@ BattleMoveAnims['berserk'] = {
 		}
 	},
 };
+BattleMoveAnims['goldencookie'] = {
+	anim(scene, [attacker, defender]) {
+		scene.showEffect('goldencookie', {
+			x: attacker.x,
+			y: attacker.y + 50,
+			z: attacker.z,
+			scale: 0.5,
+			time: 0,
+		}, {
+			scale: 0.5,
+			time: 500,
+		}, 'linear', 'explode');
+		
+	},
+};
+BattleMoveAnims['wrathcookie'] = {
+	anim(scene, [attacker, defender]) {
+		scene.showEffect('wrathcookie', {
+			x: attacker.x,
+			y: attacker.y + 50,
+			z: attacker.z,
+			scale: 0.5,
+			time: 0,
+		}, {
+			scale: 0.5,
+			time: 500,
+		}, 'linear', 'explode');
+	},
+};
+BattleMoveAnims['ruination'] = {
+	anim(scene, [attacker, defender]) {
+		scene.backgroundEffect('#000000', 800, 0.1);
+		scene.showEffect('shadowball', {
+			x: attacker.x,
+			y: attacker.y - 50,
+			z: attacker.z,
+			scale: 1,
+			xscale: 5,
+			opacity: 0.6,
+			time: 0,
+		}, {
+			scale: 2,
+			xscale: 8,
+			opacity: 0.1,
+			time: 300,
+		}, 'linear', 'fade');
+		scene.showEffect('shadowball', {
+			x: defender.x,
+			y: defender.y,
+			z: defender.z,
+			scale: 5,
+			opacity: 0,
+			time: 200,
+		}, {
+			scale: 0.5,
+			opacity: 0.6,
+			time: 600,
+		}, 'linear', 'fade');
+		scene.showEffect('shadowball', {
+			x: defender.x,
+			y: defender.y,
+			z: defender.z,
+			scale: 5,
+			opacity: 0,
+			time: 350,
+		}, {
+			scale: 0.5,
+			opacity: 0.2,
+			time: 800,
+		}, 'linear', 'fade');
+	},
+};
 BattleMoveAnims['apocalypse'] = {anim:BattleMoveAnims['gigaimpact'].anim};
 //masterspark see above
 //pukeblood see above
@@ -38271,9 +38343,8 @@ BattleMoveAnims['overflowingunnaturalpower'] = {anim: BattleMoveAnims['focusener
 BattleMoveAnims['medicineoflife'] = {anim:BattleMoveAnims['recover'].anim};
 BattleMoveAnims['200yojanain1slash'] = {anim:BattleMoveAnims['extremespeed'].anim};
 //superjump uses default animation
-BattleMoveAnims['goldencookie'] = {anim:BattleOtherAnims.shake.anim};
 BattleMoveAnims['blab'] = {anim:BattleMoveAnims['splash'].anim};
 BattleMoveAnims['ruin'] = {anim:BattleMoveAnims['ruination'].anim};
 BattleMoveAnims['clot'] = {anim:BattleMoveAnims['sludgebomb'].anim};
-BattleMoveAnims['frenzy'] = {anim:BattleMoveAnims['extremeevoboost'].anim};
-BattleMoveAnims['lucky'] = {anim:BattleMoveAnims['luckychant'].anim};
+//frenzy uses default animation
+//lucky uses default animation
