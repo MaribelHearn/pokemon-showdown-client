@@ -118,12 +118,14 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 
 		// Fundex: use forme name as the default instead of base species
 		const species = Dex.species.get(data.name);
-		this.name = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme ? data.speciesForme : data.name;
+		//this.name = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme ? data.speciesForme : data.name;
+		this.name = data.name;
 	
 		this.level = data.level;
 		this.shiny = data.shiny;
 		this.gender = data.gender || 'N';
-		this.ident = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme ? data.ident.replace(data.name, data.speciesForme) : data.ident;
+		//this.ident = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme ? data.ident.replace(data.name, data.speciesForme) : data.ident;
+		this.ident = data.ident;
 		//this.searchid = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme && data.searchid !== '' ? data.searchid.replace(data.name, data.speciesForme) : data.searchid;
 		this.searchid = data.searchid;
 		this.isFundex = species.isNonstandard === "Fundex";
