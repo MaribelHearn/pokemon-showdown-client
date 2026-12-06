@@ -639,8 +639,11 @@ export class BattleScene implements BattleSceneStub {
 	getDetailsText(pokemon: Pokemon) {
 		let name = pokemon.side?.isFar &&
 			(this.battle.ignoreOpponent || this.battle.ignoreNicks) ? pokemon.speciesForme : pokemon.name;
-		if (name !== pokemon.speciesForme) {
-				name += ' (' + pokemon.speciesForme + ')';
+		if (name !== pokemon.speciesForme && !pokemon.isFundex) {
+			name += ' (' + pokemon.speciesForme + ')';
+		}
+		else if (name !== pokemon.speciesForme && pokemon.isFundex) {
+			name = pokemon.speciesForme;
 		}
 		if (pokemon === pokemon.side.active[0]) {
 			name += ' (active)';

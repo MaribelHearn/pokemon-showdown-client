@@ -107,7 +107,9 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 	sprite: PokemonSprite;
 
 	// Fundex: track number of Super Jump hits
+	// also track if a mon is from Fundex (for freeform forme names)
 	superJumps = 0;
+	isFundex = true;
 
 	constructor(data: PokemonDetails, side: Side) {
 		this.side = side;
@@ -122,7 +124,9 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 		this.shiny = data.shiny;
 		this.gender = data.gender || 'N';
 		this.ident = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme ? data.ident.replace(data.name, data.speciesForme) : data.ident;
-		this.searchid = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme && data.searchid !== '' ? data.searchid.replace(data.name, data.speciesForme) : data.searchid;
+		//this.searchid = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme && data.searchid !== '' ? data.searchid.replace(data.name, data.speciesForme) : data.searchid;
+		this.searchid = data.searchid;
+		this.isFundex = species.isNonstandard === "Fundex";
 
 		this.sprite = side.battle.scene.addPokemonSprite(this);
 	}
