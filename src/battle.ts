@@ -1248,24 +1248,6 @@ export class Battle {
 	}
 
 	log(args: Args, kwArgs?: KWArgs, preempt?: boolean, poke?: Pokemon) {
-		if (args.length > 1 && Dex.species.get(args[1].substring(4)).exists) {
-			if (args[0] === 'switch') {
-				let poke = this.getSwitchedPokemon(args[1], args[2]);
-				let species = Dex.species.get(poke.speciesForme);
-				if (species.isNonstandard === 'Fundex' && species.forme !== '') {
-					args[1] = args[1].replace(species.baseSpecies, poke.speciesForme);
-				}
-			} else {
-				let poke = this.getPokemon(args[1]);
-				if (poke) {
-					let species = Dex.species.get(poke.speciesForme);
-					if (species.isNonstandard === 'Fundex' && species.forme !== '') {
-						args[1] = args[1].replace(species.baseSpecies, poke.speciesForme);
-					}
-				}
-			}
-		}
-
 		this.scene.log.add(args, kwArgs, preempt);
 	}
 
@@ -3422,6 +3404,24 @@ export class Battle {
 	}
 	runMajor(args: Args, kwArgs: KWArgs, preempt?: boolean) {
 		// Fundex: use forme name as the default instead of base species
+		/*if (args.length > 1 && Dex.species.get(args[1].substring(4)).exists) {
+			if (args[0] === 'switch') {
+				let poke = this.getSwitchedPokemon(args[1], args[2]);
+				let species = Dex.species.get(poke.speciesForme);
+				if (species.isNonstandard === 'Fundex' && species.forme !== '') {
+					args[1] = args[1].replace(species.baseSpecies, poke.speciesForme);
+				}
+			} else {
+				let poke = this.getPokemon(args[1]);
+				if (poke) {
+					let species = Dex.species.get(poke.speciesForme);
+					if (species.isNonstandard === 'Fundex' && species.forme !== '') {
+						args[1] = args[1].replace(species.baseSpecies, poke.speciesForme);
+					}
+				}
+			}
+		}*/
+
 		switch (args[0]) {
 		case 'start': {
 			this.nearSide.active[0] = null;
