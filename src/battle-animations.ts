@@ -2422,7 +2422,7 @@ export class PokemonSprite extends Sprite {
 	}
 	playEntryCry(pokemon: Pokemon, cryurl: string) {
 		// check for custom shiny cry or forme cry
-		const shinyCry = ['Andross', 'Angry Bird', 'Big Brother', 'Ganondorf', 'Mario', 'Luigi', 'Bowser', 'Nyan Cat', 'Zeeky H. Bomb'];
+		const shinyCry = ['Andross', 'Angry Bird', 'Big Brother', 'Ganondorf', 'Mario', 'Luigi', 'Bowser', 'Nyan Cat', 'Vegeta', 'Zeeky H. Bomb'];
 
 		const digitalCry = ['Internet Explorer', 'Inori Aizawa', 'Microsoft Edge', 'Mozilla Firefox', 'Google Chrome', 'Recycle Bin'];
 
