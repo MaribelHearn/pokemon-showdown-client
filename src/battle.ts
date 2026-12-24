@@ -904,6 +904,16 @@ export class Side {
 		this.active[slot] = null;
 
 		this.battle.scene.animUnsummon(pokemon);
+
+		if (this.battle.scene.currentBgm().includes('encounter') && pokemon.speciesForme === 'Snake-Busted') {
+			this.battle.scene.rollBgm();
+		}
+		else if (this.battle.scene.currentBgm().includes('give-you-up') && pokemon.speciesForme === 'Rick Astley') {
+			this.battle.scene.rollBgm();
+		}
+		else if (this.battle.scene.currentBgm().includes('duckroll') && pokemon.speciesForme === 'Rick Astley') {
+			this.battle.scene.rollBgm();
+		}
 	}
 	swapTo(pokemon: Pokemon, slot: number, kwArgs: KWArgs) {
 		if (pokemon.slot === slot) return;
@@ -3652,16 +3662,6 @@ export class Battle {
 		}
 		case 'switch': case 'drag': case 'replace': {
 			this.endLastTurn();
-			let oldPoke = this.getPokemon(args[1]);
-			if (this.scene.currentBgm().includes('encounter') && oldPoke?.speciesForme === 'Snake-Busted') {
-				this.scene.rollBgm();
-			}
-			else if (this.scene.currentBgm().includes('give-you-up') && oldPoke?.speciesForme === 'Rick Astley') {
-				this.scene.rollBgm();
-			}
-			else if (this.scene.currentBgm().includes('duckroll') && oldPoke?.speciesForme === 'Rick Astley') {
-				this.scene.rollBgm();
-			}
 			let poke = this.getSwitchedPokemon(args[1], args[2])!;
 			let slot = poke.slot;
 			poke.healthParse(args[3]);
