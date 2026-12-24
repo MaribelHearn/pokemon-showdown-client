@@ -810,10 +810,12 @@ class BattleTooltips {
 		}
 
 		let name = BattleLog.escapeHTML(pokemon.name);
-		if (pokemon.speciesForme !== pokemon.name && !clientPokemon?.isFundex) {
+		// Fundex: use forme name as the default instead of base species
+		const species = Dex.species.get(pokemon.speciesForme);
+		if (pokemon.speciesForme !== pokemon.name && species.isNonstandard !== 'Fundex') {
 			name += ' <small>(' + BattleLog.escapeHTML(pokemon.speciesForme) + ')</small>';
 		}
-		else if (pokemon.speciesForme !== pokemon.name && clientPokemon?.isFundex) {
+		else if (pokemon.speciesForme !== pokemon.name && species.isNonstandard === 'Fundex') {
 			name = BattleLog.escapeHTML(pokemon.speciesForme);
 		}
 
