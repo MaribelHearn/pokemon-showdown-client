@@ -1052,7 +1052,6 @@ class BattlePokemonSearch extends BattleTypedSearch<'pokemon'> {
 		// Filter non-Touhou out of Fundex TouhOU
 		if (format.includes('touhou')) {
 			tierSet = tierSet.filter(([type, id]) => {
-				console.log(type, id);
 				if (type === 'pokemon') {
 					return !['tentaquil', 'captainfalcon', 'cell', 'dennis', 'zalgo', 'roflcopter', 'andross', 'slenderman', 'babyluigi', 'luigi', 'mrl', 'weegee', 'matrix', 'lolwutpear', 'dreggman',
 						'leonidas', 'kingharkinian', 'yarrow', 'doomsday', 'vegeta', 'droctogonapus', 'acetrainer', 'crasherwake', 'younglink', 'link', 'youngzelda', 'zelda', 'sheik',
