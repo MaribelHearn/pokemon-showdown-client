@@ -116,18 +116,15 @@ export class Pokemon implements PokemonDetails, PokemonHealth {
 		this.speciesForme = data.speciesForme;
 		this.details = data.details;
 
-		// Fundex: use forme name as the default instead of base species
-		const species = Dex.species.get(data.name);
-		//this.name = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme ? data.speciesForme : data.name;
 		this.name = data.name;
 	
 		this.level = data.level;
 		this.shiny = data.shiny;
 		this.gender = data.gender || 'N';
-		//this.ident = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme ? data.ident.replace(data.name, data.speciesForme) : data.ident;
 		this.ident = data.ident;
-		//this.searchid = species.exists && species.isNonstandard === "Fundex" && data.name !== data.speciesForme && data.searchid !== '' ? data.searchid.replace(data.name, data.speciesForme) : data.searchid;
 		this.searchid = data.searchid;
+
+		const species = Dex.species.get(data.name);
 		this.isFundex = species.isNonstandard === "Fundex";
 
 		this.sprite = side.battle.scene.addPokemonSprite(this);
@@ -3413,25 +3410,6 @@ export class Battle {
 		this.add(command);
 	}
 	runMajor(args: Args, kwArgs: KWArgs, preempt?: boolean) {
-		// Fundex: use forme name as the default instead of base species
-		/*if (args.length > 1 && Dex.species.get(args[1].substring(4)).exists) {
-			if (args[0] === 'switch') {
-				let poke = this.getSwitchedPokemon(args[1], args[2]);
-				let species = Dex.species.get(poke.speciesForme);
-				if (species.isNonstandard === 'Fundex' && species.forme !== '') {
-					args[1] = args[1].replace(species.baseSpecies, poke.speciesForme);
-				}
-			} else {
-				let poke = this.getPokemon(args[1]);
-				if (poke) {
-					let species = Dex.species.get(poke.speciesForme);
-					if (species.isNonstandard === 'Fundex' && species.forme !== '') {
-						args[1] = args[1].replace(species.baseSpecies, poke.speciesForme);
-					}
-				}
-			}
-		}*/
-
 		switch (args[0]) {
 		case 'start': {
 			this.nearSide.active[0] = null;
@@ -3727,13 +3705,17 @@ export class Battle {
 			this.scene.beforeMove(poke);
 			this.useMove(poke, move, poke2, kwArgs);
 			this.animateMove(poke, move, poke2, kwArgs);
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.ability === 'Incomprehensible') {
 				args.push('Incomprehensible');
 			}
-			else if (poke.status === 'tmt') {
+			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
-			else if (poke.getSpeciesForme() === 'Grandmatriarch' && move.name === 'Golden Cookie') {
+			if (poke.getSpeciesForme() === 'Grandmatriarch' && move.name === 'Golden Cookie') {
 				args.push('Wrath');
 			}
 			this.log(args, kwArgs);
