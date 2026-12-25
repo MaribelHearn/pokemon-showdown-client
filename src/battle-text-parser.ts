@@ -244,13 +244,13 @@ class BattleTextParser {
 		return `???pokemon:${pokemon}???`;
 	};
 
-	pokemon(pokemon: string, tmtrainer: boolean, forme: string) {
+	pokemon(pokemon: string, tmtrainer?: boolean, forme?: string) {
 		if (!pokemon) return '';
 		if (pokemon.includes('*** WINNER ***')) pokemon = pokemon.replace(/\*\*\*/g, '🞲🞲🞲');
 		let side = pokemon.slice(0, 2);
 		if (!['p1', 'p2', 'p3', 'p4'].includes(side)) return `???pokemon:${pokemon}???`;
 		let name = this.pokemonName(pokemon);
-		if (forme !== '') name = forme;
+		if (forme && forme !== '') name = forme;
 		const isNear = side === this.perspective || side === BattleTextParser.allyID(side as SideID);
 		const template = BattleText.default[isNear ? 'pokemon' : 'opposingPokemon'];
 		return template.replace('[NICKNAME]', tmtrainer ? `TMTRAINER ${name}` : name);
