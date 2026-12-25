@@ -817,7 +817,6 @@ class BattleTooltips {
 		}
 		else if (species.isNonstandard === 'Fundex' && species.forme !== '' && pokemon.name === species.baseSpecies) {
 			name = BattleLog.escapeHTML(pokemon.speciesForme);
-		} else {
 		}
 
 		let levelBuf = (pokemon.level !== 100 ? ` <small>L${pokemon.level}</small>` : ``);
