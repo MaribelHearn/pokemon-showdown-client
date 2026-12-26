@@ -260,7 +260,8 @@ class BattleTextParser {
 		const nickname = this.pokemonName(pokemon);
 
 		let species = details.split(',')[0];
-		if (nickname === species || forme !== '') return [pokemon.slice(0, 2), `**${species}**`];
+		// Fundex: edit for Armor Damage
+		if (nickname === species || forme !== '') return [pokemon.slice(0, 2), `**${species.includes('Samus') ? 'Samus' : species}**`];
 		return [pokemon.slice(0, 2), `${tmtrainer ? 'TMTRAINER ' : ''}${nickname} (**${species}**)`];
 	}
 
@@ -556,7 +557,7 @@ class BattleTextParser {
 		case 'faint': {
 			const [, pokemon] = args;
 			const template = this.template('faint');
-			return template.replace('[POKEMON]', this.pokemon(pokemon));
+			return template.replace('[POKEMON]', this.pokemon(pokemon, false, forme));
 		}
 
 		case 'swap': {

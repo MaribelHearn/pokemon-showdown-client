@@ -815,8 +815,8 @@ class BattleTooltips {
 		if ((species.isNonstandard !== 'Fundex' && species.forme !== '') || pokemon.name !== species.baseSpecies) {
 			name += ' <small>(' + BattleLog.escapeHTML(pokemon.speciesForme) + ')</small>';
 		}
-		else if (species.isNonstandard === 'Fundex' && species.forme !== '' && pokemon.name === species.baseSpecies) {
-			name = BattleLog.escapeHTML(pokemon.speciesForme);
+		else if (species.isNonstandard === 'Fundex' && pokemon.name === species.baseSpecies) {
+			name = BattleLog.escapeHTML(pokemon.speciesForme.includes('Samus') ? 'Samus' : pokemon.speciesForme);
 		}
 
 		let levelBuf = (pokemon.level !== 100 ? ` <small>L${pokemon.level}</small>` : ``);
@@ -832,6 +832,10 @@ class BattleTooltips {
 					}
 					else if (clientPokemon.volatiles.formechange[1] === 'Smithy-Magic Head' && clientPokemon.shiny) {
 						text += `<small>(Changed forme: Smithy-Treasure Head)</small><br />`;
+					}
+					// Fundex: edit for Armor Damage
+					else if (clientPokemon.volatiles.formechange[1].includes('Samus')) {
+						text = `<h2>Samus${genderBuf}${illusionIndex ? '' : levelBuf}<br />`;
 					}
 					else {
 						text += `<small>(Changed forme: ${clientPokemon.volatiles.formechange[1]})</small><br />`;

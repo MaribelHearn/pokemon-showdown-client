@@ -2985,16 +2985,6 @@ export class PokemonSprite extends Sprite {
 		this.removeTransform();
 	}
 
-	dogarsCheck(pokemon: Pokemon) {
-		if (pokemon.side.isFar) return;
-
-		if (pokemon.speciesForme === 'Koffing' && pokemon.name.match(/dogars/i)) {
-			this.scene.setBgm(-1);
-		} else if (this.scene.bgmNum === -1) {
-			this.scene.rollBgm();
-		}
-	}
-
 	// Statbar
 	/////////////////////////////////////////////////////////////////////
 
@@ -3004,11 +2994,9 @@ export class PokemonSprite extends Sprite {
 		let boldName = BattleLog.escapeHTML(ignoreNick ? pokemon.speciesForme : pokemon.name);
 
 		// Fundex: use forme name as the default instead of base species
-		const species = Dex.species.get(pokemon.name);
-		if (species.exists && species.isNonstandard === 'Fundex') {
-			boldName = BattleLog.escapeHTML(pokemon.speciesForme);
+		if (pokemon.getBaseSpecies().isNonstandard === 'Fundex' && (pokemon.name === pokemon.getBaseSpecies().baseSpecies || pokemon.speciesForme.includes('Samus'))) {
+			boldName = BattleLog.escapeHTML(pokemon.speciesForme === 'Zero Suit Samus' ? 'Samus' : pokemon.speciesForme);
 		}
-
 		boldName = pokemon.status === 'tmt' ? 'TMTRAINER ' + boldName : boldName;
 		buf += `<strong>${boldName}`;
 		const gender = pokemon.gender;
