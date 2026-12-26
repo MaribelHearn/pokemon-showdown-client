@@ -883,7 +883,7 @@ export class Side {
 		}
 		this.battle.scene.animSummon(pokemon, slot, true);
 	}
-	switchOut(pokemon: Pokemon, slot = pokemon.slot) {
+	switchOut(pokemon: Pokemon, forme: string, slot = pokemon.slot) {
 		if (pokemon.lastMove !== 'batonpass' && pokemon.lastMove !== 'zbatonpass') {
 			pokemon.clearVolatile();
 		} else {
@@ -891,9 +891,9 @@ export class Side {
 			pokemon.removeVolatile('formechange' as ID);
 		}
 		if (pokemon.lastMove === 'uturn' || pokemon.lastMove === 'voltswitch') {
-			this.battle.log(['switchout', pokemon.ident], {from: pokemon.lastMove});
+			this.battle.log(['switchout', pokemon.ident, forme], {from: pokemon.lastMove});
 		} else if (pokemon.lastMove !== 'batonpass' && pokemon.lastMove !== 'zbatonpass') {
-			this.battle.log(['switchout', pokemon.ident]);
+			this.battle.log(['switchout', pokemon.ident, forme]);
 		}
 		pokemon.statusData.toxicTurns = 0;
 		if (this.battle.gen === 5) pokemon.statusData.sleepTurns = 0;
@@ -1716,6 +1716,10 @@ export class Battle {
 				args[3] = damageinfo;
 			}
 			this.scene.damageAnim(poke, Pokemon.getFormattedRange(range, 0, ' to '), Dex.getEffect(kwArgs.of));
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -1754,6 +1758,10 @@ export class Battle {
 			}
 			this.scene.runOtherAnim('heal' as ID, [poke]);
 			this.scene.healAnim(poke, Pokemon.getFormattedRange(range, 0, ' to '));
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -1802,6 +1810,10 @@ export class Battle {
 				}
 			}
 			this.scene.resultAnim(poke, poke.getBoost(stat), 'good');
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -1830,6 +1842,10 @@ export class Battle {
 				this.activateAbility(ofpoke || poke, effect);
 			}
 			this.scene.resultAnim(poke, poke.getBoost(stat), 'bad');
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -1842,6 +1858,10 @@ export class Battle {
 			let amount = parseInt(args[3], 10);
 			poke.boosts[stat] = amount;
 			this.scene.resultAnim(poke, poke.getBoost(stat), (amount > 0 ? 'good' : 'bad'));
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -1999,6 +2019,10 @@ export class Battle {
 			let target = this.getPokemon(args[2]);
 			if (target) {
 				this.scene.resultAnim(target, 'Missed', 'neutral');
+				// Fundex: use forme name as the default instead of base species
+				if (target.isFundex && target.name === target.getBaseSpecies().baseSpecies && Dex.species.get(target.speciesForme).forme !== '') {
+					args.push('Forme ' + target.speciesForme);
+				}
 				if (target.status === 'tmt') {
 					args.push('TMTRAINER');
 				}
@@ -2043,6 +2067,10 @@ export class Battle {
 				break;
 			}
 			this.scene.animReset(poke);
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -2307,6 +2335,10 @@ export class Battle {
 					break;
 				}
 			}
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -2372,6 +2404,10 @@ export class Battle {
 					break;
 				}
 			}
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -2421,6 +2457,10 @@ export class Battle {
 				this.activateAbility(poke, ability.name);
 			}
 			this.scene.updateWeather();
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -2436,6 +2476,10 @@ export class Battle {
 
 			if (ability.id) {
 				if (!poke.baseAbility) poke.baseAbility = ability.name;
+			}
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
 			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
@@ -2467,6 +2511,10 @@ export class Battle {
 			poke.searchid = args[1].substr(0, 2) + args[1].substr(3) + '|' + args[2];
 
 			this.scene.animTransform(poke, true, true, !!this.seeking);
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -2498,11 +2546,15 @@ export class Battle {
 			}
 			this.scene.animTransform(poke);
 			this.scene.resultAnim(poke, 'Transformed', 'good');
-			let tmtrainer = '';
+			// Fundex: use forme name as the default instead of base species
+			let forme = '', tmtrainer = '';
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				forme = 'Forme ' + poke.speciesForme;
+			}
 			if (poke.status === 'tmt') {
 				tmtrainer = 'TMTRAINER';
 			}
-			this.log(['-transform', args[1], args[2], tpoke.speciesForme, tmtrainer], kwArgs);
+			this.log(['-transform', args[1], args[2], tpoke.speciesForme, tmtrainer, forme], kwArgs);
 			break;
 		}
 		case '-transformspecies': {
@@ -2520,11 +2572,15 @@ export class Battle {
 			poke.addVolatile('formechange' as ID, species.name);
 			this.scene.animTransform(poke);
 			this.scene.resultAnim(poke, 'Transformed', 'good');
-			let tmtrainer = '';
+			// Fundex: use forme name as the default instead of base species
+			let forme = '', tmtrainer = '';
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				forme = 'Forme ' + poke.speciesForme;
+			}
 			if (poke.status === 'tmt') {
 				tmtrainer = 'TMTRAINER';
 			}
-			this.log(['-transformspecies', args[1], args[2], species.name, tmtrainer], kwArgs);
+			this.log(['-transformspecies', args[1], args[2], species.name, tmtrainer, forme], kwArgs);
 			break;
 		}
 		case '-formechange': {
@@ -2543,6 +2599,10 @@ export class Battle {
 			}
 			poke.addVolatile('formechange' as ID, species.name); // the formechange volatile reminds us to revert the sprite change on switch-out
 			this.scene.animTransform(poke, isCustomAnim);
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -2729,6 +2789,10 @@ export class Battle {
 			}
 			poke.addVolatile(effect.id);
 			this.scene.updateStatbar(poke);
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -2832,6 +2896,10 @@ export class Battle {
 				}
 			}
 			this.scene.updateStatbar(poke);
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -2884,6 +2952,10 @@ export class Battle {
 				break;
 			}
 			this.scene.updateStatbar(poke);
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -2902,6 +2974,10 @@ export class Battle {
 			case 'destinybond':
 				this.scene.resultAnim(poke, 'Destiny Bond', 'neutral');
 				break;
+			}
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
 			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
@@ -3042,6 +3118,10 @@ export class Battle {
 					this.scene.resultAnim(poke, 'Protection broken', 'bad');
 				}
 			}
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke?.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -3096,6 +3176,10 @@ export class Battle {
 				kwArgs.from = this.weather;
 			}
 			this.changeWeather(effect.name, poke, !!kwArgs.upkeep, ability);
+			// Fundex: use forme name as the default instead of base species
+			if (poke?.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke?.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -3136,6 +3220,10 @@ export class Battle {
 					}
 				}
 				break;
+			}
+			// Fundex: use forme name as the default instead of base species
+			if (poke?.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
 			}
 			if (poke?.status === 'tmt') {
 				args.push('TMTRAINER');
@@ -3646,7 +3734,12 @@ export class Battle {
 			poke.removeVolatile('itemremoved' as ID);
 			if (args[0] === 'switch') {
 				if (poke.side.active[slot]) {
-					poke.side.switchOut(poke.side.active[slot]!);
+					// Fundex: use forme name as the default instead of base species
+					let forme = '';
+					if (poke.side.active[slot].isFundex && poke.side.active[slot].name === poke.side.active[slot].getBaseSpecies().baseSpecies && Dex.species.get(poke.side.active[slot].speciesForme).forme !== '') {
+						forme = 'Forme ' + poke.side.active[slot].speciesForme;
+					}
+					poke.side.switchOut(poke.side.active[slot]!, forme);
 				}
 				poke.side.switchIn(poke);
 			} else if (args[0] === 'replace') {
@@ -3655,6 +3748,9 @@ export class Battle {
 				poke.side.dragIn(poke);
 			}
 			this.scene.updateWeather();
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			if (poke.status === 'tmt') {
 				args.push('TMTRAINER');
 			}
@@ -3664,6 +3760,10 @@ export class Battle {
 		case 'faint': {
 			let poke = this.getPokemon(args[1])!;
 			poke.side.faint(poke);
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			this.log(args, kwArgs);
 			if (this.scene.currentBgm().includes('encounter') && poke.speciesForme === 'Snake-Busted') {
 				this.scene.rollBgm();
@@ -3729,6 +3829,10 @@ export class Battle {
 			let effect = Dex.getEffect(args[2]);
 			let move = Dex.moves.get(args[3]);
 			this.cantUseMove(poke, effect, move, kwArgs);
+			// Fundex: use forme name as the default instead of base species
+			if (poke.isFundex && poke.name === poke.getBaseSpecies().baseSpecies && Dex.species.get(poke.speciesForme).forme !== '') {
+				args.push('Forme ' + poke.speciesForme);
+			}
 			this.log(args, kwArgs);
 			break;
 		}

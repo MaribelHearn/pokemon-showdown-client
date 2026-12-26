@@ -623,7 +623,10 @@
 			} else {
 				// Move chooser
 				var hpBar = '<small class="' + (hpRatio < 0.2 ? 'critical' : hpRatio < 0.5 ? 'weak' : 'healthy') + '">HP ' + switchables[pos].hp + '/' + switchables[pos].maxhp + '</small>';
-				requestTitle += ' What will <strong>' + BattleLog.escapeHTML(switchables[pos].name) + '</strong> do? ' + hpBar;
+				// Fundex: use forme name as the default instead of base species
+				var species = Dex.species.get(switchables[pos].speciesForme);
+				var isFundexForme = species.isNonstandard === 'Fundex' && (switchables[pos].name === switchables[pos].speciesForme || switchables[pos].name === species.baseSpecies);
+				requestTitle += ' What will <strong>' + BattleLog.escapeHTML(isFundexForme ? switchables[pos].speciesForme : switchables[pos].name) + '</strong> do? ' + hpBar;
 
 				var hasMoves = false;
 				var moveMenu = '';
@@ -754,7 +757,7 @@
 				var tooltipArgs = 'switchpokemon|' + i;
 				// Fundex: use forme name as the default instead of base species
 				var species = Dex.species.get(pokemon.speciesForme);
-				var isFundexForme = species.isNonstandard === 'Fundex' && species.forme !== '' && pokemon.name === pokemon.speciesForme;
+				var isFundexForme = species.isNonstandard === 'Fundex' && (pokemon.name === pokemon.speciesForme || pokemon.name === species.baseSpecies);
 				if (pokemon.fainted || i < this.battle.pokemonControlled || this.choice.switchFlags[i] || trapped) {
 					party += '<button class="disabled has-tooltip" name="chooseDisabled" value="' + BattleLog.escapeHTML(isFundexForme ? pokemon.speciesForme : pokemon.name) + (pokemon.fainted ? ',fainted' : trapped ? ',trapped' : i < this.battle.nearSide.active.length ? ',active' : '') + '" data-tooltip="' + BattleLog.escapeHTML(tooltipArgs) + '"><span class="picon" style="' + Dex.getPokemonIcon(pokemon) + '"></span>' + BattleLog.escapeHTML(isFundexForme ? pokemon.speciesForme : pokemon.name) + (pokemon.hp ? '<span class="' + pokemon.getHPColorClass() + '"><span style="width:' + (Math.round(pokemon.hp * 92 / pokemon.maxhp) || 1) + 'px"></span></span>' + (pokemon.status ? '<span class="status ' + pokemon.status + '"></span>' : '') : '') + '</button> ';
 				} else {
@@ -774,7 +777,7 @@
 				var tooltipArgs = 'allypokemon|' + i;
 				// Fundex: use forme name as the default instead of base species
 				var species = Dex.species.get(pokemon.speciesForme);
-				var isFundexForme = species.isNonstandard === 'Fundex' && species.forme !== '' && pokemon.name === pokemon.speciesForme;
+				var isFundexForme = species.isNonstandard === 'Fundex' && (pokemon.name === pokemon.speciesForme || pokemon.name === species.baseSpecies);
 				party += '<button class="disabled has-tooltip" name="chooseDisabled" value="' + BattleLog.escapeHTML(isFundexForme ? pokemon.speciesForme : pokemon.name) + ',notMine' + '" data-tooltip="' + BattleLog.escapeHTML(tooltipArgs) + '"><span class="picon" style="' + Dex.getPokemonIcon(pokemon) + '"></span>' + BattleLog.escapeHTML(isFundexForme ? pokemon.speciesForme : pokemon.name) + (pokemon.hp ? '<span class="' + pokemon.getHPColorClass() + '"><span style="width:' + (Math.round(pokemon.hp * 92 / pokemon.maxhp) || 1) + 'px"></span></span>' + (pokemon.status ? '<span class="status ' + pokemon.status + '"></span>' : '') : '') + '</button> ';
 			}
 			return party;
@@ -832,7 +835,7 @@
 					var tooltipArgs = 'switchpokemon|' + i;
 					// Fundex: use forme name as the default instead of base species
 					var species = Dex.species.get(pokemon.speciesForme);
-					var isFundexForme = species.isNonstandard === 'Fundex' && species.forme !== '' && pokemon.name === pokemon.speciesForme;
+					var isFundexForme = species.isNonstandard === 'Fundex' && (pokemon.name === pokemon.speciesForme || pokemon.name === species.baseSpecies);
 					if (pokemon.fainted || i < this.battle.pokemonControlled || this.choice.switchFlags[i]) {
 						switchMenu += '<button class="disabled has-tooltip" name="chooseDisabled" value="' + BattleLog.escapeHTML(isFundexForme ? pokemon.speciesForme : pokemon.name) + (pokemon.fainted ? ',fainted' : i < this.battle.pokemonControlled ? ',active' : '') + '" data-tooltip="' + BattleLog.escapeHTML(tooltipArgs) + '">';
 					} else {
@@ -874,7 +877,7 @@
 				var tooltipArgs = 'switchpokemon|' + oIndex;
 				// Fundex: use forme name as the default instead of base species
 				var species = Dex.species.get(pokemon.speciesForme);
-				var isFundexForme = species.isNonstandard === 'Fundex' && species.forme !== '' && pokemon.name === pokemon.speciesForme;
+				var isFundexForme = species.isNonstandard === 'Fundex' && (pokemon.name === pokemon.speciesForme || pokemon.name === species.baseSpecies);
 				if (i < this.choice.done) {
 					switchMenu += '<button disabled="disabled" class="has-tooltip" data-tooltip="' + BattleLog.escapeHTML(tooltipArgs) + '"><span class="picon" style="' + Dex.getPokemonIcon(pokemon) + '"></span>' + BattleLog.escapeHTML(isFundexForme ? pokemon.speciesForme : pokemon.name) + '</button> ';
 				} else {

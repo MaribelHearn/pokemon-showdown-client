@@ -260,8 +260,7 @@ class BattleTextParser {
 		const nickname = this.pokemonName(pokemon);
 
 		let species = details.split(',')[0];
-		if (forme !== '') species = forme;
-		if (nickname === species) return [pokemon.slice(0, 2), `**${species}**`];
+		if (nickname === species || forme !== '') return [pokemon.slice(0, 2), `**${species}**`];
 		return [pokemon.slice(0, 2), `${tmtrainer ? 'TMTRAINER ' : ''}${nickname} (**${species}**)`];
 	}
 
@@ -347,15 +346,15 @@ class BattleTextParser {
 		return BattleText.default[type] + '\n';
 	}
 
-	maybeAbility(effect: string | undefined, holder: string, tmtrainer?: boolean) {
+	maybeAbility(effect: string | undefined, holder: string, tmtrainer?: boolean, forme?: string) {
 		if (!effect) return '';
 		if (!effect.startsWith('ability:')) return '';
-		return this.ability(effect.slice(8).trim(), holder, tmtrainer);
+		return this.ability(effect.slice(8).trim(), holder, tmtrainer, forme);
 	}
 
-	ability(name: string | undefined, holder: string, tmtrainer?: boolean) {
+	ability(name: string | undefined, holder: string, tmtrainer?: boolean, forme?: string) {
 		if (!name) return '';
-		return BattleText.default.abilityActivation.replace('[POKEMON]', this.pokemon(holder, tmtrainer)).replace('[ABILITY]', this.effect(name)) + '\n';
+		return BattleText.default.abilityActivation.replace('[POKEMON]', this.pokemon(holder, tmtrainer, forme)).replace('[ABILITY]', this.effect(name)) + '\n';
 	}
 
 	static stat(stat: string) {
@@ -430,7 +429,13 @@ class BattleTextParser {
 		}
 		// Fundex: use forme name as the default instead of base species
 		let forme = '';
-		if (args[4] && args[4].startsWith('Forme')) {
+		if (args[2] && args[2].startsWith('Forme')) {
+			forme = args[2].slice(6);
+		}
+		else if (args[3] && args[3].startsWith('Forme')) {
+			forme = args[3].slice(6);
+		}
+		else if (args[4] && args[4].startsWith('Forme')) {
 			forme = args[4].slice(6);
 		}
 		else if (args[5] && args[5].startsWith('Forme')) {
@@ -535,7 +540,7 @@ class BattleTextParser {
 				id = 'transform';
 			}
 			const template = this.template(templateName, id, kwArgs.msg ? '' : 'NODEFAULT');
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme)).replace('[SPECIES]', newSpecies).replace('-Busted', '.');
 		}
 
@@ -543,7 +548,9 @@ class BattleTextParser {
 			const [, pokemon] = args;
 			const side = pokemon.slice(0, 2);
 			const template = this.template('switchOut', kwArgs.from, this.own(side));
-			return template.replace('[TRAINER]', this.trainer(side)).replace('[NICKNAME]', (tmtrainer ? 'TMTRAINER ' : '') + this.pokemonName(pokemon)).replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme));
+			// Fundex: use forme name as the default instead of base species
+			const pokemonName = (forme !== '' ? this.pokemonName(side + ': ' + forme) : this.pokemonName(pokemon));
+			return template.replace('[TRAINER]', this.trainer(side)).replace('[NICKNAME]', (tmtrainer ? 'TMTRAINER ' : '') + pokemonName).replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme));
 		}
 
 		case 'faint': {
@@ -564,7 +571,7 @@ class BattleTextParser {
 
 		case 'move': {
 			const [, pokemon, move] = args;
-			let line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			let line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			if (kwArgs.zeffect) {
 				line1 = this.template('zEffect').replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme));
 			}
@@ -585,7 +592,7 @@ class BattleTextParser {
 			let [, pokemon, effect, move] = args;
 			const template = this.template('cant', effect, 'NODEFAULT') ||
 				this.template(move ? 'cant' : 'cantNoMove');
-			const line1 = this.maybeAbility(effect, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(effect, kwArgs.of || pokemon, tmtrainer, forme);
 			return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme)).replace('[MOVE]', move);
 		}
 
@@ -608,7 +615,7 @@ class BattleTextParser {
 
 		case '-start': {
 			let [, pokemon, effect, arg3] = args;
-			const line1 = this.maybeAbility(effect, pokemon, tmtrainer) || this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(effect, pokemon, tmtrainer, forme) || this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			let id = BattleTextParser.effectId(effect);
 			if (id === 'typechange') {
 				const template = this.template('typeChange', kwArgs.from);
@@ -646,7 +653,7 @@ class BattleTextParser {
 
 		case '-end': {
 			let [, pokemon, effect] = args;
-			const line1 = this.maybeAbility(effect, pokemon, tmtrainer) || this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(effect, pokemon, tmtrainer, forme) || this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			let id = BattleTextParser.effectId(effect);
 			if (id === 'doomdesire' || id === 'futuresight') {
 				const template = this.template('activate', effect);
@@ -668,8 +675,8 @@ class BattleTextParser {
 				arg4 = oldAbility;
 				oldAbility = '';
 			}
-			if (oldAbility && oldAbility !== 'TMTRAINER') line1 += this.ability(oldAbility, pokemon, tmtrainer);
-			line1 += this.ability(ability, pokemon, tmtrainer);
+			if (oldAbility && oldAbility !== 'TMTRAINER' && !oldAbility.startsWith('Forme')) line1 += this.ability(oldAbility, pokemon, tmtrainer, forme);
+			line1 += this.ability(ability, pokemon, tmtrainer, forme);
 			if (kwArgs.fail) {
 				const template = this.template('block', kwArgs.from);
 				return line1 + template;
@@ -678,9 +685,9 @@ class BattleTextParser {
 			if (kwArgs.from) {
 				// Fundex: Research check
 				if (kwArgs.from.includes('Research')) {
-					line1 = this.maybeAbility(kwArgs.from, kwArgs.of, tmtrainer) + line1;
+					line1 = this.maybeAbility(kwArgs.from, kwArgs.of, tmtrainer, forme) + line1;
 				} else {
-					line1 = this.maybeAbility(kwArgs.from, pokemon, tmtrainer) + line1;
+					line1 = this.maybeAbility(kwArgs.from, pokemon, tmtrainer, forme) + line1;
 				}
 				const template = this.template('changeAbility', kwArgs.from);
 				return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme)).replace('[ABILITY]', this.effect(ability)).replace('[SOURCE]', this.pokemon(kwArgs.of));
@@ -698,8 +705,8 @@ class BattleTextParser {
 
 		case '-endability': {
 			let [, pokemon, ability] = args;
-			if (ability) return this.ability(ability, pokemon, tmtrainer);
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			if (ability) return this.ability(ability, pokemon, tmtrainer, forme);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			const template = this.template('start', 'Gastro Acid');
 			return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme));
 		}
@@ -711,7 +718,7 @@ class BattleTextParser {
 			if (['magician', 'pickpocket'].includes(id)) {
 				[target, kwArgs.of] = [kwArgs.of, ''];
 			}
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			if (['thief', 'covet', 'bestow', 'magician', 'pickpocket'].includes(id)) {
 				const template = this.template('takeItem', kwArgs.from);
 				return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme)).replace('[ITEM]', this.effect(item)).replace('[SOURCE]', this.pokemon(target || kwArgs.of));
@@ -731,7 +738,7 @@ class BattleTextParser {
 
 		case '-enditem': {
 			let [, pokemon, item] = args;
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			if (kwArgs.eat) {
 				const template = this.template('eatItem', kwArgs.from);
 				return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme)).replace('[ITEM]', this.effect(item));
@@ -760,7 +767,7 @@ class BattleTextParser {
 
 		case '-status': {
 			const [, pokemon, status] = args;
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			if (BattleTextParser.effectId(kwArgs.from) === 'rest') {
 				const template = this.template('startFromRest', status);
 				return line1 + template.replace('[POKEMON]', this.pokemon(pokemon));
@@ -775,7 +782,7 @@ class BattleTextParser {
 				const template = this.template('activate', kwArgs.from);
 				return template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme));
 			}
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, false, forme);
 			if (kwArgs.from?.startsWith('item:')) {
 				const template = this.template('endFromItem', status);
 				return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme)).replace('[ITEM]', this.effect(kwArgs.from));
@@ -795,8 +802,8 @@ class BattleTextParser {
 
 		case '-singleturn': case '-singlemove': {
 			const [, pokemon, effect] = args;
-			const line1 = this.maybeAbility(effect, kwArgs.of || pokemon, tmtrainer) ||
-				this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(effect, kwArgs.of || pokemon, tmtrainer, forme) ||
+				this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			let id = BattleTextParser.effectId(effect);
 			if (id === 'instruct') {
 				const template = this.template('activate', effect);
@@ -831,7 +838,7 @@ class BattleTextParser {
 			if (kwArgs.upkeep) {
 				return this.template('upkeep', weather, 'NODEFAULT');
 			}
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of, tmtrainer, forme);
 			let template = this.template('start', weather, 'NODEFAULT');
 			if (!template) template = this.template('startFieldEffect').replace('[EFFECT]', this.effect(weather));
 			return line1 + template;
@@ -839,7 +846,7 @@ class BattleTextParser {
 
 		case '-fieldstart': case '-fieldactivate': {
 			const [, effect] = args;
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of, tmtrainer, forme);
 			let templateId = cmd.slice(6);
 			if (BattleTextParser.effectId(effect) === 'perishsong') templateId = 'start';
 			let template = this.template(templateId, effect, 'NODEFAULT');
@@ -902,7 +909,7 @@ class BattleTextParser {
 			}
 			if (!target) target = kwArgs.of || pokemon;
 
-			let line1 = this.maybeAbility(effect, pokemon, tmtrainer);
+			let line1 = this.maybeAbility(effect, pokemon, tmtrainer, forme);
 
 			if (id === 'lockon' || id === 'mindreader') {
 				const template = this.template('start', effect);
@@ -931,10 +938,10 @@ class BattleTextParser {
 				template = template.replace('[TEAM]', this.team(target.slice(0, 2)));
 			}
 			if (kwArgs.ability) {
-				line1 += this.ability(kwArgs.ability, pokemon);
+				line1 += this.ability(kwArgs.ability, pokemon, tmtrainer, forme);
 			}
 			if (kwArgs.ability2) {
-				line1 += this.ability(kwArgs.ability2, target);
+				line1 += this.ability(kwArgs.ability2, target, tmtrainer, forme);
 			}
 			if (kwArgs.move || kwArgs.number || kwArgs.item || kwArgs.name) {
 				template = template.replace('[MOVE]', kwArgs.move).replace('[NUMBER]', kwArgs.number).replace('[ITEM]', kwArgs.item).replace('[NAME]', kwArgs.name);
@@ -951,7 +958,7 @@ class BattleTextParser {
 		case '-damage': {
 			let [, pokemon, , percentage] = args;
 			let template = this.template('damage', kwArgs.from, 'NODEFAULT');
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			const id = BattleTextParser.effectId(kwArgs.from);
 			if (template) {
 				return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme));
@@ -977,7 +984,7 @@ class BattleTextParser {
 		case '-heal': {
 			let [, pokemon] = args;
 			let template = this.template('heal', kwArgs.from, 'NODEFAULT');
-			const line1 = this.maybeAbility(kwArgs.from, pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, pokemon, tmtrainer, forme);
 			if (template) {
 				return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme)).replace('[SOURCE]', this.pokemon(kwArgs.of)).replace('[NICKNAME]', kwArgs.wisher);
 			}
@@ -995,7 +1002,7 @@ class BattleTextParser {
 			let [, pokemon, stat, num] = args;
 			if (stat === 'spa' && this.gen === 1) stat = 'spc';
 			const amount = parseInt(num, 10);
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			let templateId = cmd.slice(1);
 			if (amount >= 3) templateId += '3';
 			else if (amount >= 2) templateId += '2';
@@ -1013,14 +1020,14 @@ class BattleTextParser {
 		case '-setboost': {
 			const [, pokemon] = args;
 			const effect = kwArgs.from;
-			const line1 = this.maybeAbility(effect, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(effect, kwArgs.of || pokemon, tmtrainer, forme);
 			const template = this.template('boost', effect);
 			return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme));
 		}
 
 		case '-swapboost': {
 			const [, pokemon, target] = args;
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			const id = BattleTextParser.effectId(kwArgs.from);
 			let templateId = 'swapBoost';
 			if (id === 'guardswap') templateId = 'swapDefensiveBoost';
@@ -1031,14 +1038,14 @@ class BattleTextParser {
 
 		case '-copyboost': {
 			const [, pokemon, target] = args;
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			const template = this.template('copyBoost', kwArgs.from);
 			return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme)).replace('[TARGET]', this.pokemon(target));
 		}
 
 		case '-clearboost': case '-clearpositiveboost': case '-clearnegativeboost': {
 			const [, pokemon, source] = args;
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			let templateId = 'clearBoost';
 			if (kwArgs.zeffect) templateId = 'clearBoostFromZEffect';
 			const template = this.template(templateId, kwArgs.from);
@@ -1047,7 +1054,7 @@ class BattleTextParser {
 
 		case '-invertboost': {
 			const [, pokemon] = args;
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			const template = this.template('invertBoost', kwArgs.from);
 			return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme));
 		}
@@ -1083,7 +1090,7 @@ class BattleTextParser {
 			let [, pokemon, effect, stat] = args;
 			let id = BattleTextParser.effectId(effect);
 			let blocker = BattleTextParser.effectId(kwArgs.from);
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			let templateId = 'block';
 			if (['desolateland', 'primordialsea'].includes(blocker) &&
 				!['sunnyday', 'raindance', 'sandstorm', 'hail'].includes(id)) {
@@ -1114,7 +1121,7 @@ class BattleTextParser {
 
 		case '-immune': {
 			const [, pokemon] = args;
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			let template = this.template('block', kwArgs.from);
 			if (!template) {
 				const templateId = kwArgs.ohko ? 'immuneOHKO' : 'immune';
@@ -1125,7 +1132,7 @@ class BattleTextParser {
 
 		case '-miss': {
 			const [, source, pokemon] = args;
-			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer);
+			const line1 = this.maybeAbility(kwArgs.from, kwArgs.of || pokemon, tmtrainer, forme);
 			if (!pokemon) {
 				const template = this.template('missNoPokemon');
 				return line1 + template.replace('[SOURCE]', this.pokemon(source));
