@@ -2863,9 +2863,12 @@ export class Battle {
 					break;
 				case 'illusion':
 					// Fundex: Rickroll'd
-					if (toID(poke.getSpeciesForme()) === 'rickastley' && !this.seeking) {
-						this.scene.resultAnim(poke, poke.shiny ? `Duckroll'd!` : `Rickroll'd!`, 'bad');
-						this.scene.setBgm(poke.shiny ? -7 : -6);
+					if (toID(poke.getSpeciesForme()) === 'rickastley') {
+						if (!this.seeking) {
+							this.scene.resultAnim(poke, poke.shiny ? `Duckroll'd!` : `Rickroll'd!`, 'bad');
+							this.scene.setBgm(poke.shiny ? -7 : -6);
+						}
+						args.push('Rickroll');
 					}
 					else {
 						this.scene.resultAnim(poke, 'Illusion ended', 'bad');

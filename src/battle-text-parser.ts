@@ -665,6 +665,10 @@ class BattleTextParser {
 			if (kwArgs.from?.startsWith('item:')) {
 				template = this.template('endFromItem', effect);
 			}
+			// Fundex: RickRoll'd message
+			if (effect === 'Illusion' && args.includes('Rickroll')) {
+				return '  You got RickRoll\'d!';
+			}
 			if (!template) template = this.template(templateId, effect);
 			return line1 + template.replace('[POKEMON]', this.pokemon(pokemon, tmtrainer, forme)).replace('[EFFECT]', this.effect(effect)).replace('[SOURCE]', this.pokemon(kwArgs.of)).replace('[ITEM]', this.effect(kwArgs.from));
 		}
