@@ -1514,7 +1514,7 @@ export class Battle {
 			else if (toID(pokemon.getSpeciesForme()) === 'engineer' && move.id === 'nope') {
 				BattleSound.playEffect(`audio/cries/engineer.mp3`);
 			}
-			else if (toID(pokemon.getSpeciesForme()) === 'chucktesta' && move.id === 'nope') {
+			else if (toID(pokemon.getSpeciesForme()).includes('chucktesta') && move.id === 'nope') {
 				BattleSound.playEffect(`audio/moves/nope.mp3`);
 			}
 			else if (toID(pokemon.getSpeciesForme()) === 'kingharkinian' && move.id === 'dinnerblaster') {
