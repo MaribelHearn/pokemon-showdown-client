@@ -2435,6 +2435,10 @@ export class PokemonSprite extends Sprite {
 
 		const digitalCry = ['Internet Explorer', 'Inori Aizawa', 'Microsoft Edge', 'Mozilla Firefox', 'Google Chrome', 'Recycle Bin'];
 
+		const fairyCry = ['Cirno', 'Achi Cirno', 'Sunny Milk', 'Star Sapphire', 'Luna Child', 'Daiyousei'];
+
+		const hrtpCry = ['Sariel', 'Shingyoku', 'Shingyoku-Priest', 'Shingyoku-Priestess'];
+
 		const formeCry = ['Mega Dennis', 'Missingno.-Yellow'];
 
 		if (shinyCry.includes(pokemon.speciesForme) && pokemon.shiny) {
@@ -2445,6 +2449,12 @@ export class PokemonSprite extends Sprite {
 		}
 		else if (digitalCry.includes(pokemon.speciesForme)) {
 			BattleSound.playEffect(`audio/cries/digital-entry.mp3`);
+		}
+		else if (fairyCry.includes(pokemon.speciesForme)) {
+			BattleSound.playEffect(`audio/cries/fairy-entry.mp3`);
+		}
+		else if (hrtpCry.includes(pokemon.speciesForme)) {
+			BattleSound.playEffect(`audio/cries/hrtp-entry.mp3`);
 		}
 		else if (pokemon.speciesForme !== 'Rick Astley' || pokemon.ability !== 'Illusion') {
 			BattleSound.playEffect(cryurl);
@@ -2708,6 +2718,8 @@ export class PokemonSprite extends Sprite {
 
 			const gen4FaintCry = ['Ace Trainer', 'Crasher Wake', 'Super Nerd', 'Veteran'];
 
+			const hrtpFaintCry = ['Sariel', 'Konngara', 'Shingyoku', 'Shingyoku-Priest', 'Shingyoku-Priestess'];
+
 			const angrybirdsFaintCry = ['Angry Bird', 'Big Brother'];
 			
 			if (shinyCry.includes(pokemon.speciesForme) && pokemon.shiny) {
@@ -2733,6 +2745,9 @@ export class PokemonSprite extends Sprite {
 			}
 			else if (gen4FaintCry.includes(pokemon.speciesForme)) {
 				BattleSound.playEffect("audio/cries/gen4-faint.mp3");
+			}
+			else if (hrtpFaintCry.includes(pokemon.speciesForme)) {
+				BattleSound.playEffect("audio/cries/hrtp-faint.mp3");
 			}
 			else if (angrybirdsFaintCry.includes(pokemon.speciesForme)) {
 				BattleSound.playEffect("audio/cries/angrybird-faint.mp3");
