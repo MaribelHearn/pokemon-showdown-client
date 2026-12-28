@@ -2439,6 +2439,8 @@ export class PokemonSprite extends Sprite {
 
 		const hrtpCry = ['Sariel', 'Shingyoku', 'Shingyoku-Priest', 'Shingyoku-Priestess'];
 
+		const pcbCry = ['Letty', 'Alice', 'Yuyuko', 'Ran'];
+
 		const formeCry = ['Mega Dennis', 'Missingno.-Yellow'];
 
 		if (shinyCry.includes(pokemon.speciesForme) && pokemon.shiny) {
@@ -2455,6 +2457,9 @@ export class PokemonSprite extends Sprite {
 		}
 		else if (hrtpCry.includes(pokemon.speciesForme)) {
 			BattleSound.playEffect(`audio/cries/hrtp-entry.mp3`);
+		}
+		else if (pcbCry.includes(pokemon.speciesForme)) {
+			BattleSound.playEffect(`audio/cries/pcb-entry.mp3`);
 		}
 		else if (pokemon.speciesForme !== 'Rick Astley' || pokemon.ability !== 'Illusion') {
 			BattleSound.playEffect(cryurl);
