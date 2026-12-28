@@ -2469,7 +2469,7 @@ export class PokemonSprite extends Sprite {
 			BattleSound.playEffect(`audio/cries/pcb-entry.mp3`);
 		}
 		else if (inCry.includes(pokemon.speciesForme)) {
-			BattleSound.playEffect(`audio/cries/pcb-entry.mp3`);
+			BattleSound.playEffect(`audio/cries/in-entry.mp3`);
 		}
 		else if (pokemon.speciesForme !== 'Rick Astley' || pokemon.ability !== 'Illusion') {
 			BattleSound.playEffect(cryurl);
