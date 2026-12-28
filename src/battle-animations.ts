@@ -2731,7 +2731,7 @@ export class PokemonSprite extends Sprite {
 
 			const labyrinthFaintCry = ['Hibachi', 'Hibachi 2', 'Evaccania DOOM', 'Berserk Maribel', 'Serpent of Chaos', '*** WINNER ***'];
 
-			const gen4FaintCry = ['Ace Trainer', 'Crasher Wake', 'Super Nerd', 'Veteran'];
+			const gen4FaintCry = ['Ace Trainer', 'Crasher Wake', 'Dennis', 'Mega Dennis', 'Super Nerd', 'Veteran'];
 
 			const hrtpFaintCry = ['Sariel', 'Konngara', 'Shingyoku', 'Shingyoku-Priest', 'Shingyoku-Priestess'];
 
