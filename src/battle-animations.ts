@@ -2706,6 +2706,8 @@ export class PokemonSprite extends Sprite {
 
 			const labyrinthFaintCry = ['Hibachi', 'Hibachi 2', 'Evaccania DOOM', 'Berserk Maribel', 'Serpent of Chaos', '*** WINNER ***'];
 
+			const gen4FaintCry = ['Ace Trainer', 'Crasher Wake', 'Super Nerd', 'Veteran'];
+
 			const angrybirdsFaintCry = ['Angry Bird', 'Big Brother'];
 			
 			if (shinyCry.includes(pokemon.speciesForme) && pokemon.shiny) {
@@ -2728,6 +2730,9 @@ export class PokemonSprite extends Sprite {
 			}
 			else if (labyrinthFaintCry.includes(pokemon.speciesForme)) {
 				BattleSound.playEffect("audio/cries/lot-faint.mp3");
+			}
+			else if (gen4FaintCry.includes(pokemon.speciesForme)) {
+				BattleSound.playEffect("audio/cries/gen4-faint.mp3");
 			}
 			else if (angrybirdsFaintCry.includes(pokemon.speciesForme)) {
 				BattleSound.playEffect("audio/cries/angrybird-faint.mp3");
