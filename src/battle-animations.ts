@@ -2430,7 +2430,12 @@ export class PokemonSprite extends Sprite {
 		}
 	}
 	playEntryCry(pokemon: Pokemon, cryurl: string) {
-		// check for custom shiny cry or forme cry
+		// Fundex: Yukari cry mechanic
+		if (pokemon.getBaseSpecies().baseSpecies === 'Yukari' && pokemon.side === this.scene.battle.mySide) {
+			BattleSound.playEffect(`audio/cries/yukari-left.mp3`);
+			return;
+		}
+		// Fundex: check for custom shiny cry or forme cry
 		const shinyCry = ['Andross', 'Angry Bird', 'Big Brother', 'Ganondorf', 'Mario', 'Luigi', 'Bowser', 'Nyan Cat', 'Vegeta', 'Zeeky H. Bomb'];
 
 		const digitalCry = ['Internet Explorer', 'Inori Aizawa', 'Microsoft Edge', 'Mozilla Firefox', 'Google Chrome', 'Recycle Bin'];
@@ -2440,6 +2445,8 @@ export class PokemonSprite extends Sprite {
 		const hrtpCry = ['Sariel', 'Shingyoku', 'Shingyoku-Priest', 'Shingyoku-Priestess'];
 
 		const pcbCry = ['Letty', 'Alice', 'Yuyuko', 'Ran'];
+
+		const inCry = ['Wriggle', 'Mystia', 'Keine', 'Keine-Hakutaku', 'Eirin', 'Kaguya', 'Mokou'];
 
 		const formeCry = ['Mega Dennis', 'Missingno.-Yellow'];
 
@@ -2459,6 +2466,9 @@ export class PokemonSprite extends Sprite {
 			BattleSound.playEffect(`audio/cries/hrtp-entry.mp3`);
 		}
 		else if (pcbCry.includes(pokemon.speciesForme)) {
+			BattleSound.playEffect(`audio/cries/pcb-entry.mp3`);
+		}
+		else if (inCry.includes(pokemon.speciesForme)) {
 			BattleSound.playEffect(`audio/cries/pcb-entry.mp3`);
 		}
 		else if (pokemon.speciesForme !== 'Rick Astley' || pokemon.ability !== 'Illusion') {
