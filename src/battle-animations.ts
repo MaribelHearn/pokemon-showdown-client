@@ -2444,9 +2444,9 @@ export class PokemonSprite extends Sprite {
 
 		const hrtpCry = ['Sariel', 'Shingyoku', 'Shingyoku-Priest', 'Shingyoku-Priestess'];
 
-		const pcbCry = ['Letty', 'Alice', 'Yuyuko', 'Ran'];
+		const pcbCry = ['Alice', 'Yuyuko', 'Ran'];
 
-		const inCry = ['Wriggle', 'Mystia', 'Keine', 'Keine-Hakutaku', 'Eirin', 'Kaguya', 'Mokou'];
+		const inCry = ['Wriggle', 'Mystia', 'Eirin', 'Kaguya'];
 
 		const formeCry = ['Mega Dennis', 'Missingno.-Yellow'];
 
