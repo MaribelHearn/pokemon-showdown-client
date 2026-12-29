@@ -2440,8 +2440,6 @@ export class PokemonSprite extends Sprite {
 
 		const digitalCry = ['Internet Explorer', 'Inori Aizawa', 'Microsoft Edge', 'Mozilla Firefox', 'Google Chrome', 'Recycle Bin'];
 
-		const fairyCry = ['Cirno', 'Achi Cirno', 'Sunny Milk', 'Star Sapphire', 'Luna Child', 'Daiyousei'];
-
 		const hrtpCry = ['Sariel', 'Shingyoku', 'Shingyoku-Priest', 'Shingyoku-Priestess'];
 
 		const pcbCry = ['Alice', 'Yuyuko', 'Ran'];
@@ -2458,9 +2456,6 @@ export class PokemonSprite extends Sprite {
 		}
 		else if (digitalCry.includes(pokemon.speciesForme)) {
 			BattleSound.playEffect(`audio/cries/digital-entry.mp3`);
-		}
-		else if (fairyCry.includes(pokemon.speciesForme)) {
-			BattleSound.playEffect(`audio/cries/fairy-entry.mp3`);
 		}
 		else if (hrtpCry.includes(pokemon.speciesForme)) {
 			BattleSound.playEffect(`audio/cries/hrtp-entry.mp3`);
