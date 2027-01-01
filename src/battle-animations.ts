@@ -2762,7 +2762,7 @@ export class PokemonSprite extends Sprite {
 			else if (angrybirdsFaintCry.includes(pokemon.speciesForme)) {
 				BattleSound.playEffect("audio/cries/angrybird-faint.mp3");
 			}
-			else {
+			else if (pokemon.speciesForme !== 'Zeeky H. Bomb' || pokemon.lastMove !== 'explod') {
 				BattleSound.playEffect(this.cryurl.replace(".mp3", "-faint.mp3"));
 			}
 		}

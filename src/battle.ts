@@ -1512,7 +1512,7 @@ export class Battle {
 				BattleSound.playEffect(`audio/moves/${move.id}.mp3`);
 			}
 			else if (toID(pokemon.getSpeciesForme()) === 'engineer' && move.id === 'nope') {
-				BattleSound.playEffect(`audio/cries/engineer.mp3`);
+				BattleSound.playEffect(`audio/moves/nope-engineer.mp3`);
 			}
 			else if (toID(pokemon.getSpeciesForme()).includes('chucktesta') && move.id === 'nope') {
 				BattleSound.playEffect(`audio/moves/nope.mp3`);
