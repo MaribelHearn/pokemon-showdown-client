@@ -2732,7 +2732,7 @@ export class PokemonSprite extends Sprite {
 
 			const angrybirdsFaintCry = ['Angry Bird', 'Big Brother'];
 			
-			if (shinyCry.includes(pokemon.speciesForme) && pokemon.shiny) {
+			if (shinyCry.includes(pokemon.speciesForme) && pokemon.shiny && pokemon.lastMove !== 'explod') {
 				BattleSound.playEffect(this.cryurl.replace('.mp3', '-faint-shiny.mp3'));
 			}
 			else if (formeCries.includes(pokemon.speciesForme)) {
