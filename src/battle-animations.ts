@@ -2718,8 +2718,6 @@ export class PokemonSprite extends Sprite {
 				'Nue', 'Ichirin', 'Sunny Milk', 'Luna Child', 'Star Sapphire', 'Sanae', 'Kanako', 'Ran', 'Hina', 'Chen', 'Reisen',
 				'Parsee', 'Rin', 'Daiyousei', 'Yumeko', 'Rumia', 'Koakuma', 'Youmu', 'Mystia', 'Tewi', 'Aya', 'Kisume'];
 
-			const seihouFaintCry = ['VIVIT', 'Angel VIVIT'];
-
 			const telefangFaintCry = ['Yarrow', 'Doomsday', 'Kanzou', 'Hagumanoki', 'Ruscus', 'Ryuuguu'];
 
 			const digitalFaintCry = ['Blue Screen', 'Internet Explorer', 'Inori Aizawa', 'Microsoft Edge', 'Mozilla Firefox', 'Google Chrome', 'Recycle Bin'];
@@ -2740,9 +2738,6 @@ export class PokemonSprite extends Sprite {
 			}
 			else if (touhouFaintCry.includes(pokemon.speciesForme)) {
 				BattleSound.playEffect("audio/cries/touhou-faint.mp3");
-			}
-			else if (seihouFaintCry.includes(pokemon.speciesForme)) {
-				BattleSound.playEffect("audio/cries/seihou-faint.mp3");
 			}
 			else if (telefangFaintCry.includes(pokemon.speciesForme)) {
 				BattleSound.playEffect("audio/cries/telefang-faint.mp3");
